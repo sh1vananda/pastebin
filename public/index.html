@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Pastebin</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2.0.6/css/pico.min.css">
+  <style>
+    main { max-width: 900px; margin: auto; }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; height: 50vh; }
+    .muted { color: #6b7280; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Local Pastebin</h1>
+    <p class="muted">Paste code/text below. Creates a local-only link accessible on your LAN.</p>
+
+    <form id="pasteForm">
+      <label>Title
+        <input type="text" name="title" placeholder="Optional title" />
+      </label>
+      <label>Content
+        <textarea name="content" placeholder="Paste here..." required></textarea>
+      </label>
+      <div class="grid">
+        <label>TTL
+          <select name="ttl">
+            <option value="0">No expiry</option>
+            <option value="600">10 minutes</option>
+            <option value="3600">1 hour</option>
+            <option value="86400">1 day</option>
+            <option value="604800">7 days</option>
+          </select>
+        </label>
+        <label>Language (optional)
+          <input type="text" name="language" placeholder="e.g. js, py, go" />
+        </label>
+      </div>
+      <button type="submit">Create Link</button>
+    </form>
+
+    <article id="result" hidden>
+      <h3>Link created</h3>
+      <ul id="urls"></ul>
+      <p class="muted">The first link is copied by the CLI. Links are local to your network.</p>
+    </article>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

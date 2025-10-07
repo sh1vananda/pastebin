@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paste • Local Pastebin</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2.0.6/css/pico.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <style>
+    main { max-width: 1000px; margin: auto; }
+    pre { overflow-x: auto; }
+    code { font-size: 0.95em; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h2 id="title">Paste</h2>
+      <a href="/">New Paste</a>
+    </header>
+    <pre><code id="code" class="hljs"></code></pre>
+    <p class="muted" id="meta"></p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/view.js"></script>
+</body>
+</html>
