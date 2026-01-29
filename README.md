@@ -4,33 +4,46 @@ Instantly host a local pastebin with syntax highlighting. Share one-click HTTP l
 
 ## Quick start
 
-- Install deps
-```
-npm install
-```
-- Run server
-```
-npm run start
-```
-- Open: http://localhost:7777
+1. **Build the project** (requires Go installed):
+   ```bash
+   cd go
+   go build -o ../server.exe ./cmd/server
+   go build -o ../pb.exe ./cmd/pb
+   cd ..
+   ```
+
+2. **Run server**:
+   ```bash
+   ./server.exe
+   ```
+
+3. **Open**: http://localhost:7777
 
 ## CLI
 
-- Serve: `node bin/pb.js serve --port 7777`
-- Paste from stdin: `echo hello | node bin/pb.js paste -`
-- Paste a file: `node bin/pb.js paste ./snippet.js`
+- Paste from stdin: `echo hello | ./pb.exe -`
+- Paste a file: `./pb.exe ./snippet.js`
+- Specify port if not 7777: `./pb.exe -port 8080 ./snippet.js`
 
-CLI copies the first URL to your clipboard and prints LAN URLs.
+CLI copies the first URL to your clipboard (on supported systems) and prints LAN URLs.
 
 ## Endpoints
 
-- POST `/api/pastes` { content, language?, ttlSeconds?, title? }
-- GET `/api/pastes/:id`
-- GET `/p/:id` (HTML view)
+- `POST /api/pastes` { content, language?, ttlSeconds?, title?, passcode? }
+- `GET /api/pastes/:id`
+- `GET /p/:id` (HTML view)
 
 ## Config
 
-- Port: `PORT=7777` env or `--port` for CLI. Server binds to `0.0.0.0` by default for LAN.
+Server flags:
+- `-port`: Port to listen on (default 7777).
+- `-host`: Host bind address (default "0.0.0.0").
+- `-public`: Path to public assets (default "public").
+
+Example:
+```bash
+./server.exe -port 8080 -host 127.0.0.1
+```
 
 ## Notes
 
